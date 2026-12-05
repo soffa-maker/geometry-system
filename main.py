@@ -1,9 +1,26 @@
-from figures import Circle, Square, Triangle
+import sys
+from gui.app import run as run_gui
+from io_module.console_io import input_figure, print_result
 
-def run():
-    print("=== Система Геометрических фигур ===")
-    c = Circle(5)
-    print(f"Круг (R=5): Площадь = {c.area():.2f}, Периметр = {c.perimeter():.2f}")
+def main():
+    print("Запуск системы...")
+    print("Выберите режим работы:")
+    print("1. Графический интерфейс (GUI)")
+    print("2. Консольный режим")
+    
+    choice = input("Ваш выбор (1-2): ")
+    
+    if choice == '1':
+        print("Запуск GUI...")
+        run_gui()
+    elif choice == '2':
+        print("Запуск консольного режима...")
+        fig = input_figure()
+        if fig:
+            print_result(fig)
+    else:
+        print("Неверный выбор. Выход.")
+        sys.exit(1)
 
 if __name__ == "__main__":
-    run()
+    main()
